@@ -1,0 +1,1 @@
+{"name": "EZ Chinese Dishes", "short_name": "EZ Chinese", "start_url": "./index.html", "display": "standalone", "background_color": "#faf6ee", "theme_color": "#a52c25", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
