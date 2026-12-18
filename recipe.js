@@ -41,7 +41,7 @@
     let count = 0;
     tiles.forEach(t => {
       t.hidden = !t.dataset.search.toLowerCase().includes(q.value.trim().toLowerCase())
-        || (cat.selectedIndex > 0 && cat.value !== t.dataset.cat)
+        || (cat.selectedIndex > 0 && cat.value !== t.dataset.cat && cat.value !== t.dataset.group && !(cat.value === "Meat and poultry" && ["Chicken","Pork","Beef"].includes(t.dataset.cat)))
         || (only && !read('fav-'+t.dataset.slug));
       if (!t.hidden) count++;
     });
