@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ez-chinese-dishes.pages.dev/sitemap.xml
