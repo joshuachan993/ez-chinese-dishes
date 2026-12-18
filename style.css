@@ -30,3 +30,9 @@ header nav #language {margin:0; border:1px solid #cda89b; border-radius:20px; pa
 .info aside{border-left:4px solid #a52c25}
 footer a{display:inline-block;padding:6px 0}
 @media(max-width:480px){header nav{gap:9px;font-size:14px}header nav #language{padding:4px 8px}}
+.fix{max-width:72ch;border-left:4px solid #9b342b;border-radius:0 12px 12px 0;background:#f7eedf;padding:18px 22px;margin:22px 0}
+.fix h3{color:#812b22;margin:0 0 6px;line-height:1.4}
+.fix p{margin:0}
+.source,.feedback{font-size:15px}
+ol li:target{background:#fff0ce;border-radius:8px}
+#ingredients input{flex-shrink:0}

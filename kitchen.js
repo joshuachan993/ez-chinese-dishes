@@ -28,12 +28,38 @@
     li.replaceChildren(label);
     return {ingredient,span};
   });
+  // Quantities in the recipe HTML are for two servings.
+  const units = [
+    ['egg white','egg whites'], ['clove garlic','cloves garlic'],
+    ['dried chilli','dried chillies'], ['green bell pepper','green bell peppers'],
+    ['bell pepper','bell peppers'], ['red chilli','red chillies'],
+    ['tomato','tomatoes'], ['onion','onions'], ['egg','eggs'],
+    ['scallion','scallions'], ['ripe mango','ripe mangoes'],
+    ['boneless pork chop','boneless pork chops'], ['wonton wrapper','wonton wrappers'],
+    ['dried red date','dried red dates'], ['pitted red date','pitted red dates'],
+    ['dried shiitake mushroom','dried shiitake mushrooms']
+  ];
+  function scaleIngredient(ingredient, servings, zh) {
+    const match = ingredient.match(/^([0-9]+(?:\.[0-9]+)?)\s*(.*)$/);
+    if (!match) return ingredient;
+    const quantity = Number(match[1]) * servings / 2;
+    const whole = Math.floor(quantity);
+    const fraction = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][(quantity-whole)*8];
+    const amount = fraction ? (whole || '') + fraction : String(quantity);
+    let label = match[2];
+    if (zh) return amount + label;
+    const single = quantity <= 1;
+    const pair = units.find(pair => pair.includes(label));
+    if (pair) label = pair[single ? 0 : 1];
+    label = label.replace(/^(slice|cup)s? /, (_,unit) => unit + (single ? ' ' : 's '));
+    return amount + ' ' + label;
+  }
   function portions() {
     $('#servings').textContent = servings + words(servings===1?' serving':' servings',' 人份');
     $('#minus').disabled = servings===1;
     $('#plus').disabled = servings===12;
     ingredients.forEach(({ingredient,span}) => {
-      span.textContent = ingredient.replace(/^[0-9]+(?:\.[0-9]+)?/,v => String(Number(v)*servings/2));
+      span.textContent = scaleIngredient(ingredient, servings, zh);
     });
   }
   if (ingredients.length) {
@@ -112,3 +138,4 @@
   render();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
 })();
+
