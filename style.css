@@ -46,3 +46,13 @@ ol li:target{background:#fff0ce;border-radius:8px}
 .plan h2,.plan p:last-child{margin:0 0 10px}
 .plan p:last-child{margin:10px 0 0}
 .more ul{padding:0;list-style:none}.more li{margin:0}.more small{display:block;color:#655845}
+
+.plan + .steam{margin-top:-20px;border-top:0}
+.steam h2{margin-bottom:6px}
+.cooknotes{margin:1.25rem 0;padding:16px;background:white;border:1px solid #dfd1bd;border-radius:14px}
+.cooknotes summary{cursor:pointer;color:#8c3028;font-weight:700}
+.cooknotes label{display:block;font-weight:600}
+.cooknotes textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #948675;border-radius:8px;margin:10px 0;resize:vertical}
+.cooknotes button{background:#8c3028;color:white}
+.cooknotes span,.cooknotes p{font-size:.92rem}
+@media print{.cooknotes{display:none}}

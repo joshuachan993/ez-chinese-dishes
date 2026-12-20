@@ -112,6 +112,42 @@
       b.onclick = () => { write(key,read(key)?null:'1'); render(); };
     });
   }
+  const dish = $('#fav')?.dataset.slug;
+  if (dish && $('.feedback')) {
+    const key = 'ez-note-' + dish;
+    const panel = document.createElement('details');
+    panel.className = 'cooknotes';
+    panel.innerHTML = '<summary></summary><p></p><label for="kitchen-note"></label><textarea rows="4" id="kitchen-note"></textarea><button type="button"></button> <span role="status"></span>';
+    const field = panel.querySelector('textarea'), status = panel.querySelector('span');
+    const save = panel.querySelector('button');
+    const summary = panel.querySelector('summary');
+    const refresh = () => {
+      summary.textContent = read(key) ? words('My cooking notes · Saved','我的試煮筆記 · 已儲存') : words('My cooking notes','我的試煮筆記');
+    };
+    refresh();
+    panel.querySelector('p').textContent = words('Saved in this browser only, shared across both languages. Save before leaving. To delete a note, empty the box and save.','只儲存在這個瀏覽器，中英文版共用。離開前請儲存。清空內容再儲存即可刪除筆記。');
+    panel.querySelector('label').textContent = words('What worked? What would you change?','哪一步最成功？下次想怎樣改？');
+    field.placeholder = words('Servings, thickness, heat, actual minutes and texture…','份量、厚度、火力、實際時間及口感…');
+    field.value = read(key) || '';
+    save.textContent = words('Save note','儲存筆記');
+    field.oninput = () => {
+      status.textContent = words('Unsaved changes','尚未儲存');
+      summary.textContent = words('My cooking notes · Unsaved','我的試煮筆記 · 尚未儲存');
+    };
+    save.onclick = () => {
+      const note = field.value.trim();
+      try {
+        if (note) localStorage.setItem(key,note);
+        else localStorage.removeItem(key);
+        field.value = note;
+        refresh();
+        status.textContent = note ? words('Saved on this device','已在此裝置儲存') : words('No note saved','筆記已清空');
+      } catch {
+        status.textContent = words('Cannot save here. Copy your text before leaving.','無法儲存，離開前請複製內容。');
+      }
+    };
+    $('.feedback').before(panel);
+  }
   const language = $('#language');
   language.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
