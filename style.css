@@ -36,3 +36,13 @@ footer a{display:inline-block;padding:6px 0}
 .source,.feedback{font-size:15px}
 ol li:target{background:#fff0ce;border-radius:8px}
 #ingredients input{flex-shrink:0}
+
+.plan,.more{border-block:1px solid #e2d6c4;margin:20px 0;padding:12px 0}
+.plan summary{cursor:pointer;font-weight:700;color:#8c3028;padding:6px 0}
+.plan div,.more ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.plan h2,.more h2{font-size:1.16rem}
+.plan section,.more li{background:#fff;border-radius:14px;padding:16px}
+.plan section{margin-top:12px;font-size:1rem}
+.plan h2,.plan p:last-child{margin:0 0 10px}
+.plan p:last-child{margin:10px 0 0}
+.more ul{padding:0;list-style:none}.more li{margin:0}.more small{display:block;color:#655845}
